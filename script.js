@@ -1,12 +1,17 @@
 function appendValue(value) {
-    document.getElementById("display").value += value;
+  document.getElementById("display").value += value;
 }
 
 function clearDisplay() {
-    document.getElementById("display").value = "";
+  document.getElementById("display").value = "";
 }
 
 function calculate() {
-    let result = eval(document.getElementById("display").value);
-    document.getElementById("display").value = result;
+  let display = document.getElementById("display");
+
+  try {
+    display.value = eval(display.value);
+  } catch {
+    display.value = "Error";
+  }
 }
